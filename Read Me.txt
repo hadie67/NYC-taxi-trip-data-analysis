@@ -1,0 +1,162 @@
+# 🚕 Transportation & Traffic Analysis Dashboard – NYC Taxi Data
+
+## 📌 Project Overview
+This project analyzes **New York City High Volume For-Hire Vehicle (FHVHV)** taxi trip data to understand **traffic patterns, congestion trends, peak hours, and trip behavior**.  
+The goal is to build an **end-to-end analytics solution** using **Python and Tableau** to support data-driven transportation insights.
+
+The project includes:
+- Data cleaning and exploratory analysis
+- Feature engineering for traffic KPIs
+- Predictive modeling
+- Interactive Tableau dashboards with geographic insights
+
+---
+
+## 🎯 Business Objectives
+- Analyze traffic patterns across NYC taxi zones  
+- Identify **peak travel hours and congestion hotspots**  
+- Understand trip duration, distance, and fare behavior  
+- Support decision-making for traffic planning and optimization  
+- Build dashboards that visually communicate transportation insights  
+
+---
+
+## 📂 Datasets Used
+
+All datasets are sourced from the **NYC Taxi & Limousine Commission (TLC)**.
+
+🔗 Official Source:  
+https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+
+### 1️⃣ fhvhv_tripdata_2023-02.parquet
+This dataset contains **High Volume For-Hire Vehicle** trip records (Uber, Lyft, etc.), including:
+- Pickup and dropoff timestamps  
+- Trip distance and duration  
+- Fare and tip details  
+- Pickup and dropoff location IDs  
+- Shared ride and accessibility indicators  
+
+> ⚠️ This file is very large and requires column selection and sampling for efficient processing.
+
+---
+
+### 2️⃣ taxi_zone_lookup.csv
+A reference dataset that maps:
+- LocationID → Borough  
+- Zone name  
+- Service zone  
+
+This file is used for **geographic interpretation** of pickup and dropoff locations.
+
+---
+
+### 3️⃣ final_df.csv (Derived Dataset)
+This dataset is **created by processing** the raw parquet file.  
+It contains only the **required and cleaned fields** used for:
+- Tableau dashboards
+- Predictive modeling
+
+Key derived features include:
+- Trip duration (minutes)  
+- Pickup hour and weekday  
+- Trip distance and fare metrics  
+
+---
+
+## 🛠 Tools & Technologies
+- **Python** (Pandas, NumPy, Scikit-learn)
+- **Jupyter Notebook** – Data cleaning & modeling
+- **Tableau Desktop** – Interactive dashboards
+- **Parquet & CSV files** – Data storage
+- **GitHub** – Version control & documentation
+
+---
+
+## 📊 Key Metrics & KPIs
+- Average trip duration  
+- Peak pickup hours  
+- Congestion hotspots by zone  
+- Trip distance distribution  
+- Fare and tip patterns  
+- Weekly and hourly traffic trends  
+
+---
+
+## 📈 Tableau Dashboard Features
+- Top pickup–dropoff zones by trip time  
+- Zones with maximum congestion surcharge  
+- High-revenue and high-tip locations  
+- Weekday vs weekend traffic trends  
+- Interactive filters for date, week, and zones  
+- Map-based geographic analysis  
+
+---
+
+## 📓 Project Files Description
+
+### 1️⃣ DataCleaning_&_EDA.ipynb
+- Handles missing values and invalid records  
+- Selects required columns to optimize memory usage  
+- Performs exploratory data analysis  
+- Engineers time-based and traffic-related features  
+- Generates `final_df.csv` for downstream use  
+
+---
+
+### 2️⃣ PredictiveModel.ipynb
+- Uses `final_df.csv` as input  
+- Builds a regression-based model  
+- Predicts trip fare patterns based on:
+  - Trip distance  
+  - Pickup and dropoff zones  
+  - Pickup hour and weekday  
+
+---
+
+### 3️⃣ Final_Workbook.twb
+- Tableau workbook containing interactive dashboards  
+- Visualizes congestion, trip time, fare, and zone-level insights  
+- Designed for easy exploration and storytelling  
+
+---
+
+## 📁 Project Structure
+nyc-taxi-trip-data-analysis/
+│
+├── fhvhv_tripdata_2023-02.parquet
+├── taxi_zone_lookup.csv
+├── DataCleaning_&_EDA.ipynb
+├── PredictiveModel.ipynb
+├── Final_Workbook.twb
+├── README.md
+
+
+
+---
+
+## 🚀 Challenges & Solutions
+- **Large dataset size:** Solved by column selection and random sampling  
+- **Memory limitations:** Avoided loading full dataset at once  
+- **Schema differences:** Followed official TLC data dictionary  
+- **Performance optimization:** Used efficient feature engineering  
+
+---
+
+## 🔮 Future Enhancements
+- Add traffic volume forecasting models  
+- Integrate accident or road condition datasets  
+- Optimize route recommendations  
+- Use SQL for traffic aggregation queries  
+- Enhance GIS mapping with density heatmaps  
+
+---
+
+## ✅ Conclusion
+This project demonstrates the ability to:
+- Work with large real-world transportation datasets  
+- Apply data cleaning and feature engineering techniques  
+- Build predictive models for traffic-related insights  
+- Design interactive Tableau dashboards  
+- Translate raw data into meaningful transportation analytics  
+
+The dashboard can support **urban traffic planning, congestion management, and data-driven transportation decisions**.
